@@ -1,5 +1,5 @@
 {
-  "name": "RC Logo Animation Frame 00",
+  "name": "RC Logo Animation Frame 03",
   "commands": [
 {"op": "set_color", "r": 0, "g": 0, "b": 0},
 {"op": "move", "x": -0.6, "y": 0.8, "z": 0},
