@@ -27,8 +27,31 @@ y_initial_offset = -0.5
 y_offset = 0
 num_rings = 8
 
+# Set position
+x = radius * math.cos(angle)
+z = radius * math.sin(angle)
+y = y_offset + y_initial_offset
+
+x = round(x, 2)
+y = round(y, 2)
+z = round(z, 2)
+coord_string = f"\"x\": {x}, \"y\": {y}, \"z\": {z}"
+print("{\"op\": \"move\", " + coord_string + "},")
+
 for ring_index in range(num_rings):
     for division_index in range(0, num_divisions):
+
+        # Set color
+        color_index = math.floor(division_index / 2)
+        # print(division_index, color_index)
+        color = colors[color_index]
+        r = color["r"]
+        g = color["g"]
+        b = color["b"]
+        color_string = f"\"r\":{r}, \"g\":{g}, \"b\":{b}"
+        print("{\"op\": \"set_color\", " + color_string + "},")
+
+        # Set position
         x = radius * math.cos(angle)
         z = radius * math.sin(angle)
         y = y_offset + y_initial_offset
@@ -43,15 +66,6 @@ for ring_index in range(num_rings):
         radius -= 0.004
         radius = max(radius, 0)
         y_offset += 0.006
-
-        color_index = math.floor(division_index / 2)
-        # print(division_index, color_index)
-        color = colors[color_index]
-        r = color["r"]
-        g = color["g"]
-        b = color["b"]
-        color_string = f"\"r\":{r}, \"g\":{g}, \"b\":{b}"
-        print("{\"op\": \"set_color\", " + color_string + "},")
 
     # color = colors[ring_index]
 
