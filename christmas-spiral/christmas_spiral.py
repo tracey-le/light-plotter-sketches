@@ -25,7 +25,7 @@ angle = 0
 
 y_initial_offset = -0.5
 y_offset = 0
-num_rings = 8
+num_rings = 9
 
 # Set position
 x = radius * math.cos(angle)
@@ -48,7 +48,7 @@ for ring_index in range(num_rings):
         r = color["r"]
         g = color["g"]
         b = color["b"]
-        color_string = f"\"r\":{r}, \"g\":{g}, \"b\":{b}"
+        color_string = f"\"r\": {r}, \"g\": {g}, \"b\": {b}"
         print("{\"op\": \"set_color\", " + color_string + "},")
 
         # Set position
