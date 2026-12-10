@@ -3,7 +3,7 @@ import math
 # Spiral
 
 # Colors
-violet = {"r": 20, "g": 0, "b": 100}
+violet = {"r": 15, "g": 0, "b": 40}
 purple = {"r": 50, "g": 0, "b": 120}
 magenta = {"r": 50, "g": 0, "b": 50}
 pink = {"r": 120, "g": 0, "b": 1}
