@@ -17,7 +17,7 @@ teal = {"r": 0, "g": 10, "b": 60}
 light_blue = {"r": 0, "g": 2, "b": 128}
 indigo = {"r": 10, "g": 0, "b": 90}
 
-colors = [pink, orange, yellow, orange]
+colors = [pink, orange, yellow, purple]
 
 # Parameters
 num_divisions = 4
@@ -26,7 +26,7 @@ angle = 0
 
 y_initial_offset = -0.5
 y_offset = 0
-num_rings = 9
+num_rings = 30
 
 # Set position
 x = radius * math.cos(angle)
