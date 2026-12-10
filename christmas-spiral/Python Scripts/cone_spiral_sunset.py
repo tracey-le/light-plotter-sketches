@@ -17,16 +17,16 @@ teal = {"r": 0, "g": 10, "b": 60}
 light_blue = {"r": 0, "g": 2, "b": 128}
 indigo = {"r": 10, "g": 0, "b": 90}
 
-colors = [purple, pink, light_pink, orange, yellow, orange, pink, magenta]
+colors = [purple, magenta, light_pink, orange, yellow, orange, pink, magenta]
 
 # Parameters
 num_divisions = 24
-radius = 0.6
+radius = 0.38
 angle = 0
 
-y_initial_offset = -0.5
+y_initial_offset = -0.1
 y_offset = 0
-num_rings = 9
+num_rings = 5
 
 # Set position
 x = radius * math.cos(angle)
@@ -51,8 +51,11 @@ for ring_index in range(num_rings):
         r = color["r"]
         g = color["g"]
         b = color["b"]
-        color_string = f"\"r\": {r}, \"g\": {g}, \"b\": {b}"
-        print("{\"op\": \"set_color\", " + color_string + "},")
+
+        # first semi circle is blank
+        if not(ring_index == 0 and division_index < num_divisions/2):
+            color_string = f"\"r\": {r}, \"g\": {g}, \"b\": {b}"
+            print("{\"op\": \"set_color\", " + color_string + "},")
 
         # Set position
         x = radius * math.cos(angle)
@@ -63,18 +66,18 @@ for ring_index in range(num_rings):
         x = round(x, 2)
         y = round(y, 2)
         z = round(z, 2)
-        coord_string = f"\"x\": {x}, \"y\": {y}, \"z\": {z}"
-        print("{\"op\": \"move\", " + coord_string + "},")
+
+        # first semi circle is blank
+        # last move command is so that the LED is in correct position
+        if not (ring_index == 0 and division_index < num_divisions / 2 - 1):
+            coord_string = f"\"x\": {x}, \"y\": {y}, \"z\": {z}"
+            print("{\"op\": \"move\", " + coord_string + "},")
 
         angle += math.tau / num_divisions
-        radius -= 0.0025
+        radius -= 0.0026
         radius = max(radius, 0)
-        y_offset += 0.006
+        y_offset += 0.0075
 
     # color = colors[ring_index]
 
 
-# Manual star on top
-print("{\"op\": \"set_color\", \"r\": 0, \"g\": 0, \"b\": 0},")
-print("{\"op\": \"move\", \"x\": 0, \"y\": 0.82, \"z\": 0},")
-print("{\"op\": \"set_color\", \"r\": 200, \"g\": 200, \"b\": 200}")
