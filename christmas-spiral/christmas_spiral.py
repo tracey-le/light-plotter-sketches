@@ -70,3 +70,7 @@ for ring_index in range(num_rings):
     # color = colors[ring_index]
 
 
+# Manual star on top
+print("{\"op\": \"set_color\", \"r\": 0, \"g\": 0, \"b\": 0},")
+print("{\"op\": \"move\", \"x\": 0, \"y\": 0.85, \"z\": 0},")
+print("{\"op\": \"set_color\", \"r\": 200, \"g\": 200, \"b\": 200}")
