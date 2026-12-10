@@ -14,12 +14,12 @@ colors = [purple, pink, orange, yellow, green, light_blue]
 
 # Parameters
 num_divisions = 24
-radius = 0.8
+radius = 0.9
 angle = 0
 
 y_initial_offset = -0.5
 y_offset = 0
-num_rings = 6
+num_rings = 8
 
 for ring_index in range(num_rings):
     for division_index in range(0, num_divisions):
@@ -27,10 +27,17 @@ for ring_index in range(num_rings):
         z = radius * math.sin(angle)
         y = y_offset + y_initial_offset
 
-        angle += math.tau / num_divisions
-        radius -= 0.1
-        y_offset += 0.05
+        x = round(x, 2)
+        y = round(y, 2)
+        z = round(z, 2)
+        coord_string = f"\"x\": {x}, \"y\": {y}, \"z\": {z}"
+        print("{\"op\": \"move\", " + coord_string + "},")
 
-    color = colors[ring_index]
+        angle += math.tau / num_divisions
+        radius -= 0.004
+        radius = max(radius, 0)
+        y_offset += 0.006
+
+    # color = colors[ring_index]
 
 
