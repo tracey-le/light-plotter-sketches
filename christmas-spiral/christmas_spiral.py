@@ -3,14 +3,20 @@ import math
 # Spiral
 
 # Colors
+violet = {"r": 20, "g": 0, "b": 100}
 purple = {"r": 50, "g": 0, "b": 120}
+magenta = {"r": 50, "g": 0, "b": 50}
 pink = {"r": 120, "g": 0, "b": 1}
+red = {"r": 120, "g": 0, "b": 0}
 orange = {"r": 90, "g": 1, "b": 0}
 yellow = {"r": 90, "g": 7, "b": 0}
-green = {"r": 90, "g": 7, "b": 0}
+lime = {"r": 2, "g": 20, "b": 0}
+green = {"r": 0, "g": 25, "b": 0}
+teal = {"r": 0, "g": 10, "b": 60}
 light_blue = {"r": 0, "g": 2, "b": 128}
+indigo = {"r": 10, "g": 0, "b": 90}
 
-colors = [purple, pink, orange, yellow, green, light_blue]
+colors = [violet, purple, magenta, pink, red, orange, yellow, lime, green, teal, light_blue, indigo]
 
 # Parameters
 num_divisions = 24
@@ -38,7 +44,7 @@ for ring_index in range(num_rings):
         radius = max(radius, 0)
         y_offset += 0.006
 
-        color_index = math.floor(division_index / 4)
+        color_index = math.floor(division_index / 2)
         # print(division_index, color_index)
         color = colors[color_index]
         r = color["r"]
