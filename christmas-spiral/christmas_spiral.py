@@ -16,7 +16,7 @@ teal = {"r": 0, "g": 10, "b": 60}
 light_blue = {"r": 0, "g": 2, "b": 128}
 indigo = {"r": 10, "g": 0, "b": 90}
 
-colors = [purple, magenta, pink, red, orange, yellow]
+colors = [purple, magenta, pink, orange, yellow, orange, pink, magenta]
 
 # Parameters
 num_divisions = 24
@@ -66,7 +66,7 @@ for ring_index in range(num_rings):
         print("{\"op\": \"move\", " + coord_string + "},")
 
         angle += math.tau / num_divisions
-        radius -= 0.004
+        radius -= 0.0025
         radius = max(radius, 0)
         y_offset += 0.006
 
