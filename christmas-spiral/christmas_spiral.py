@@ -38,6 +38,15 @@ for ring_index in range(num_rings):
         radius = max(radius, 0)
         y_offset += 0.006
 
+        color_index = math.floor(division_index / 4)
+        # print(division_index, color_index)
+        color = colors[color_index]
+        r = color["r"]
+        g = color["g"]
+        b = color["b"]
+        color_string = f"\"r\":{r}, \"g\":{g}, \"b\":{b}"
+        print("{\"op\": \"set_color\", " + color_string + "},")
+
     # color = colors[ring_index]
 
 
