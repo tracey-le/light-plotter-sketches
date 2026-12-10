@@ -7,6 +7,7 @@ violet = {"r": 15, "g": 0, "b": 40}
 purple = {"r": 50, "g": 0, "b": 120}
 magenta = {"r": 50, "g": 0, "b": 50}
 pink = {"r": 120, "g": 0, "b": 1}
+light_pink = {"r": 160, "g": 0, "b": 2}
 red = {"r": 120, "g": 0, "b": 0}
 orange = {"r": 90, "g": 1, "b": 0}
 yellow = {"r": 90, "g": 7, "b": 0}
@@ -16,7 +17,7 @@ teal = {"r": 0, "g": 10, "b": 60}
 light_blue = {"r": 0, "g": 2, "b": 128}
 indigo = {"r": 10, "g": 0, "b": 90}
 
-colors = [purple, magenta, pink, orange, yellow, orange, pink, magenta]
+colors = [purple, pink, light_pink, orange, yellow, orange, pink, magenta]
 
 # Parameters
 num_divisions = 24
