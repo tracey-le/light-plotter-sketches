@@ -16,11 +16,11 @@ teal = {"r": 0, "g": 10, "b": 60}
 light_blue = {"r": 0, "g": 2, "b": 128}
 indigo = {"r": 10, "g": 0, "b": 90}
 
-colors = [violet, purple, magenta, pink, red, orange, yellow, lime, green, teal, light_blue, indigo]
+colors = [purple, magenta, pink, red, orange, yellow]
 
 # Parameters
 num_divisions = 24
-radius = 0.9
+radius = 0.6
 angle = 0
 
 y_initial_offset = -0.5
@@ -38,11 +38,13 @@ z = round(z, 2)
 coord_string = f"\"x\": {x}, \"y\": {y}, \"z\": {z}"
 print("{\"op\": \"move\", " + coord_string + "},")
 
+# Create spiral by drawing circles that decrease in radii
+# and increase in y position
 for ring_index in range(num_rings):
     for division_index in range(0, num_divisions):
 
         # Set color
-        color_index = math.floor(division_index / 2)
+        color_index = math.floor(division_index / (num_divisions / len(colors) ))
         # print(division_index, color_index)
         color = colors[color_index]
         r = color["r"]
@@ -56,6 +58,7 @@ for ring_index in range(num_rings):
         z = radius * math.sin(angle)
         y = y_offset + y_initial_offset
 
+        # round to 2 d.p.
         x = round(x, 2)
         y = round(y, 2)
         z = round(z, 2)
@@ -72,5 +75,5 @@ for ring_index in range(num_rings):
 
 # Manual star on top
 print("{\"op\": \"set_color\", \"r\": 0, \"g\": 0, \"b\": 0},")
-print("{\"op\": \"move\", \"x\": 0, \"y\": 0.85, \"z\": 0},")
+print("{\"op\": \"move\", \"x\": 0, \"y\": 0.82, \"z\": 0},")
 print("{\"op\": \"set_color\", \"r\": 200, \"g\": 200, \"b\": 200}")
