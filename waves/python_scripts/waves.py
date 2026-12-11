@@ -26,6 +26,7 @@ amplitude = 0.72
 angle = 0
 angle_offset = math.tau / 8
 angle_animation_offset = 0
+horizontal_rate = 0.5
 
 x_initial_offset = -0.9
 x_offset = 0
@@ -74,7 +75,7 @@ for wave_index in range(num_waves):
         print("{\"op\": \"move\", " + coord_string + "},")
 
         x_offset += 0.05
-        angle += math.tau / num_divisions
+        angle += (math.tau / num_divisions) * horizontal_rate
         #radius -= 0.0026
         #radius = max(radius, 0)
         # y_offset += 0.0075
