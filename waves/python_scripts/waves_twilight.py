@@ -26,7 +26,7 @@ initial_radius = 0.38
 amplitude = 0.72
 angle = 0
 angle_offset = math.tau / 8
-angle_animation_offset = 0
+angle_animation_offset = 5 * math.tau / 24
 horizontal_rate = 0.75
 
 x_initial_offset = -0.9
@@ -38,7 +38,7 @@ num_waves = 8
 # Set position
 # Set position
 x = x_offset + x_initial_offset
-y = amplitude * math.sin(angle) + y_initial_offset
+y = amplitude * math.sin(angle + angle_animation_offset) + y_initial_offset
 
 
 # round to 2 d.p.
@@ -65,7 +65,7 @@ for wave_index in range(num_waves):
     for index in range(0, int(abs(x_initial_offset * 2) / 0.05)):
         # Set position
         x = x_offset + x_initial_offset
-        y = amplitude * math.sin(angle + (angle_offset * wave_index)) + y_initial_offset
+        y = amplitude * math.sin(angle + (angle_offset * wave_index) + angle_animation_offset) + y_initial_offset
 
         # round to 2 d.p.
         x = round(x, 2)
@@ -90,7 +90,7 @@ for wave_index in range(num_waves):
 
     # Set position
     x = x_offset + x_initial_offset
-    y = amplitude * math.sin(angle + (angle_offset * wave_index)) + y_initial_offset
+    y = amplitude * math.sin(angle + (angle_offset * wave_index) + angle_animation_offset) + y_initial_offset
 
     # round to 2 d.p.
     x = round(x, 2)
