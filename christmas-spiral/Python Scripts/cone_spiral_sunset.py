@@ -82,48 +82,8 @@ for ring_index in range(num_rings):
 
     # color = colors[ring_index]
 
-
-# Create white waffle cone
-waffle_cone_radius = initial_radius
-num_waffle_cone_tiers = 5
-waffle_cone_y_offset = y_initial_offset - 0.1
-
-# Set position
-x = waffle_cone_radius * math.cos(angle)
-z = waffle_cone_radius * math.sin(angle)
-y = waffle_cone_y_offset
-
-# round to 2 d.p.
-x = round(x, 2)
-y = round(y, 2)
-z = round(z, 2)
-
-coord_string = f"\"x\": {x}, \"y\": {y}, \"z\": {z}"
-print("{\"op\": \"move\", " + coord_string + "},")
-
-for tier_index in range(num_waffle_cone_tiers):
-    for division_index in range(0, num_divisions):
-        r = 120
-        g = 120
-        b = 120
-
-        color_string = f"\"r\": {r}, \"g\": {g}, \"b\": {b}"
-        print("{\"op\": \"set_color\", " + color_string + "},")
-
-        # Set position
-        x = waffle_cone_radius * math.cos(angle)
-        z = waffle_cone_radius * math.sin(angle)
-        y = waffle_cone_y_offset
-
-        # round to 2 d.p.
-        x = round(x, 2)
-        y = round(y, 2)
-        z = round(z, 2)
-
-        coord_string = f"\"x\": {x}, \"y\": {y}, \"z\": {z}"
-        print("{\"op\": \"move\", " + coord_string + "},")
-
-        angle += math.tau / num_divisions
-    waffle_cone_radius -= 0.08
-    waffle_cone_radius = max(waffle_cone_radius, 0.02)
-    waffle_cone_y_offset -= 0.15
+r = 0
+g = 0
+b = 0
+color_string = f"\"r\": {r}, \"g\": {g}, \"b\": {b}"
+print("{\"op\": \"set_color\", " + color_string + "},")
