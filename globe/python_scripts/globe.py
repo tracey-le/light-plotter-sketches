@@ -43,45 +43,86 @@ z = round(z, 2)
 coord_string = f"\"x\": {x}, \"y\": {y}, \"z\": {z}"
 print("{\"op\": \"move\", " + coord_string + "},")
 
+longitude_radii = []
+longitude_angle = 0
+
 # Create spiral by drawing circles that decrease in radii
 # and increase in y position
-for longitude_index in range(num_longitude_divisions):
-    for division_index in range(0, num_divisions):
 
-        # Set color
-        color_index = math.floor(division_index / (num_divisions / len(colors) ))
-        # print(division_index, color_index)
-        color = colors[color_index]
-        r = color["r"]
-        g = color["g"]
-        b = color["b"]
+for division_index in range(0, num_divisions):
 
-        # first semi circle is blank
-        if not(ring_index == 0 and division_index < num_divisions/2):
-            color_string = f"\"r\": {r}, \"g\": {g}, \"b\": {b}"
-            print("{\"op\": \"set_color\", " + color_string + "},")
+    # Set color
+    color_index = math.floor(division_index / (num_divisions / len(colors)))
+    # print(division_index, color_index)
+    color = colors[color_index]
+    r = color["r"]
+    g = color["g"]
+    b = color["b"]
 
-        # Set position
-        x = radius * math.cos(angle)
-        z = radius * math.sin(angle)
-        y = y_offset + y_initial_offset
+    color_string = f"\"r\": {r}, \"g\": {g}, \"b\": {b}"
+    print("{\"op\": \"set_color\", " + color_string + "},")
 
-        # round to 2 d.p.
-        x = round(x, 2)
-        y = round(y, 2)
-        z = round(z, 2)
+    # Set position
+    x = radius * math.cos(angle)
+    y = radius * math.sin(angle)
 
-        # first semi circle is blank
-        # last move command is so that the LED is in correct position
-        if not (ring_index == 0 and division_index < num_divisions / 2 - 1):
-            coord_string = f"\"x\": {x}, \"y\": {y}, \"z\": {z}"
-            print("{\"op\": \"move\", " + coord_string + "},")
+    distance = math.sqrt(x * x + y * y)
+    longitude_radii.append(distance)
 
-        angle += math.tau / num_divisions
-        radius -= 0.0026
-        radius = max(radius, 0)
-        y_offset += 0.0075
+    # round to 2 d.p.
+    x = round(x, 2)
+    y = round(y, 2)
+    z = round(z, 2)
 
+    coord_string = f"\"x\": {x}, \"y\": {y}, \"z\": {z}"
+    print("{\"op\": \"move\", " + coord_string + "},")
+
+    angle += math.tau / num_divisions
+
+# Set color
+color_index = math.floor(division_index / (num_divisions / len(colors)))
+# print(division_index, color_index)
+color = colors[color_index]
+r = 0
+g = 0
+b = 0
+
+color_string = f"\"r\": {r}, \"g\": {g}, \"b\": {b}"
+print("{\"op\": \"set_color\", " + color_string + "},")
+
+for longitude_index in range(0, num_longitude_divisions):
+    color_index = math.floor(division_index / (num_divisions / len(colors)))
+    # print(division_index, color_index)
+    color = colors[color_index]
+    r = color["r"]
+    g = color["g"]
+    b = color["b"]
+
+    color_string = f"\"r\": {r}, \"g\": {g}, \"b\": {b}"
+    print("{\"op\": \"set_color\", " + color_string + "},")
+
+    x = longitude_radii[division_index] * math.cos(longitude_angle)
+    z = longitude_radii[division_index] * math.sin(longitude_angle)
+
+    y = radius * math.sin(angle)
+
+    # round to 2 d.p.
+    x = round(x, 2)
+    y = round(y, 2)
+    z = round(z, 2)
+
+    coord_string = f"\"x\": {x}, \"y\": {y}, \"z\": {z}"
+    print("{\"op\": \"move\", " + coord_string + "},")
+
+    longitude_angle += math.tau / num_longitude_divisions
+
+    # round to 2 d.p.
+    x = round(x, 2)
+    y = round(y, 2)
+    z = round(z, 2)
+
+    coord_string = f"\"x\": {x}, \"y\": {y}, \"z\": {z}"
+    print("{\"op\": \"move\", " + coord_string + "},")
     # color = colors[ring_index]
 
 r = 0
@@ -89,70 +130,3 @@ g = 0
 b = 0
 color_string = f"\"r\": {r}, \"g\": {g}, \"b\": {b}"
 print("{\"op\": \"set_color\", " + color_string + "},")
-
-# Create white waffle cone
-waffle_cone_radius = initial_radius - 0.08
-num_waffle_cone_tiers = 4
-waffle_cone_y_offset = y_initial_offset - 0.06
-
-waffle_cone_side_positions = []
-
-# Set position
-x = waffle_cone_radius * math.cos(angle)
-z = waffle_cone_radius * math.sin(angle)
-y = waffle_cone_y_offset
-
-# round to 2 d.p.
-x = round(x, 2)
-y = round(y, 2)
-z = round(z, 2)
-
-coord_string = f"\"x\": {x}, \"y\": {y}, \"z\": {z}"
-print("{\"op\": \"move\", " + coord_string + "},")
-
-for tier_index in range(num_waffle_cone_tiers):
-    for division_index in range(0, num_divisions):
-        r = 120
-        g = 120
-        b = 120
-
-        color_string = f"\"r\": {r}, \"g\": {g}, \"b\": {b}"
-        print("{\"op\": \"set_color\", " + color_string + "},")
-
-        # Set position
-        x = waffle_cone_radius * math.cos(angle)
-        z = waffle_cone_radius * math.sin(angle)
-        y = waffle_cone_y_offset
-
-        # round to 2 d.p.
-        x = round(x, 2)
-        y = round(y, 2)
-        z = round(z, 2)
-
-        coord_string = f"\"x\": {x}, \"y\": {y}, \"z\": {z}"
-        print("{\"op\": \"move\", " + coord_string + "},")
-
-        if division_index == num_divisions / 2:
-            waffle_cone_side_positions.append(coord_string)
-
-        angle += math.tau / num_divisions
-    waffle_cone_radius -= 0.08
-    waffle_cone_radius = max(waffle_cone_radius, 0.02)
-    waffle_cone_y_offset -= 0.15
-
-
-r = 0
-g = 0
-b = 0
-color_string = f"\"r\": {r}, \"g\": {g}, \"b\": {b}"
-print("{\"op\": \"set_color\", " + color_string + "},")
-#
-# # Draw waffle cone other side
-# for coord_string in waffle_cone_side_positions:
-#     print("{\"op\": \"move\", " + coord_string + "},")
-#     r = 120
-#     g = 120
-#     b = 120
-#     color_string = f"\"r\": {r}, \"g\": {g}, \"b\": {b}"
-#     print("{\"op\": \"set_color\", " + color_string + "},")
-
